@@ -200,6 +200,7 @@ use ocean_parameters_mod,       only: QUASI_HORIZONTAL, TERRAIN_FOLLOWING
 use ocean_parameters_mod,       only: GEOPOTENTIAL
 use ocean_parameters_mod,       only: DEPTH_BASED
 use ocean_passive_mod,          only: passive_tracer_init, update_tracer_passive 
+use ocean_tracer_extension_mod,     only: ocean_tracer_extension_setup
 use ocean_shortwave_mod,        only: ocean_irradiance_init
 use ocean_tempsalt_mod,         only: contemp_from_pottemp, pottemp_from_contemp, tempsalt_check_range
 use ocean_tpm_mod,              only: ocean_tpm_init
@@ -1558,6 +1559,8 @@ function ocean_prog_tracer_init (Grid, Thickness, Ocean_options, Domain, Time, T
     call mpp_error(FATAL, trim(error_header) // &
     ' temp or salt not included in table entries.  MOM needs both.')
   endif 
+
+  call ocean_tracer_extension_setup(T_prog)
 
 #ifdef USE_OCEAN_BGC 
   !Point the %field4d_ptr and %tendency for "generic" tracers to the corresponding T_prog(n)%field and T_prog(n)%K33_implicit 

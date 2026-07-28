@@ -458,6 +458,7 @@ use ocean_tpm_mod,            only: ocean_tpm_zero_sfc, ocean_tpm_sfc_end
 use ocean_types_mod,          only: ocean_grid_type, ocean_domain_type, ocean_public_type
 use ocean_types_mod,          only: ocean_time_type, ocean_thickness_type 
 use ocean_types_mod,          only: ocean_prog_tracer_type, ocean_diag_tracer_type
+use ocean_tracer_extension_mod, only: ocean_tracer_extension_sbc
 use ocean_types_mod,          only: ocean_external_mode_type, ocean_velocity_type 
 use ocean_types_mod,          only: ice_ocean_boundary_type, ocean_density_type
 use ocean_types_mod,          only: ocean_public_type
@@ -4342,7 +4343,7 @@ subroutine flux_adjust(Time, T_diag, Dens, Ext_mode, T_prog, Velocity, river, me
 
   endif ! (id_eta_restore > 0 .and. eta_damp_factor > 0.0)
 
-
+  call ocean_tracer_extension_sbc(Time, T_prog)
 
   return
 

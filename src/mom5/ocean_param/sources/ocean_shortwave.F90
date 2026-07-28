@@ -42,6 +42,7 @@ use ocean_shortwave_jerlov_mod, only: ocean_shortwave_jerlov_init, sw_source_jer
 use ocean_shortwave_gfdl_mod,   only: ocean_shortwave_gfdl_init, sw_source_gfdl
 use ocean_types_mod,            only: ocean_time_type, ocean_domain_type, ocean_grid_type
 use ocean_types_mod,            only: ocean_prog_tracer_type, ocean_diag_tracer_type
+use ocean_tracer_extension_mod, only: ocean_tracer_extension_sw
 use ocean_types_mod,            only: ocean_thickness_type, ocean_options_type, ocean_density_type
 use ocean_tpm_util_mod,         only: otpm_set_diag_tracer
 use ocean_workspace_mod,        only: wrk1, wrk2, wrk3, wrk4, wrk5
@@ -297,6 +298,9 @@ subroutine sw_source (Time, Thickness, Dens, T_diag, swflx, swflx_vis, Temp, sw_
       enddo
     enddo
   enddo
+
+  call ocean_tracer_extension_sw(Temp, T_prog)
+
 #ifndef MOM_STATIC_ARRAYS
   if(_ALLOCATED(Temp%radiation)) then
 #endif

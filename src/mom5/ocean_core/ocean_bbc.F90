@@ -133,6 +133,7 @@ use ocean_parameters_mod, only: onefourth, rho0, rho0r, cp_ocean, von_karman
 use ocean_parameters_mod, only: MOM_BGRID, MOM_CGRID
 use ocean_types_mod,      only: ocean_velocity_type, ocean_domain_type
 use ocean_types_mod,      only: ocean_grid_type, ocean_prog_tracer_type
+use ocean_tracer_extension_mod,  only: ocean_tracer_extension_bbc
 use ocean_types_mod,      only: ocean_time_type, ocean_thickness_type
 use ocean_types_mod,      only: ocean_density_type, ocean_options_type
 use ocean_types_mod,      only: ocean_external_mode_type
@@ -638,6 +639,7 @@ if (use_geothermal_heating) then
     enddo
 endif
 
+call ocean_tracer_extension_bbc(T_prog)
 
 ! set bottom drag coefficient
 drag_coeff(:,:) = 0.0

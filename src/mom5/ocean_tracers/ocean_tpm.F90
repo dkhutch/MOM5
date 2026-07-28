@@ -230,6 +230,7 @@ use ocean_generic_mod, only: ocean_generic_flux_init
 use ocean_frazil_mod,     only: ocean_frazil_init
 use ocean_tempsalt_mod,   only: ocean_tempsalt_init
 use ocean_passive_mod,    only: ocean_passive_init
+use ocean_tracer_extension_mod, only: ocean_tracer_extension_init
 
 use transport_matrix_mod, only: do_transport_matrix
 use transport_matrix_mod, only: transport_matrix_init
@@ -1353,6 +1354,8 @@ call ocean_frazil_init (Domain, Grid, Time, Time_steps, Ocean_options, &
                         index_temp, index_salt, debug)  
 
 call ocean_passive_init (Domain, Grid, Ocean_options, debug)  
+
+call ocean_tracer_extension_init (Domain, Grid, debug)
 
 call ocean_residency_init       ! must come first
 

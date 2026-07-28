@@ -248,6 +248,7 @@ use ocean_parameters_mod,      only: VERTMIX_KPP_TEST, VERTMIX_KPP_MOM4P0, VERTM
 use ocean_parameters_mod,      only: DEPTH_BASED
 use ocean_parameters_mod,      only: MOM_BGRID, MOM_CGRID 
 use ocean_tracer_util_mod,     only: tracer_prog_chksum, tracer_min_max
+use ocean_tracer_extension_mod, only: ocean_tracer_extension_parent
 use ocean_types_mod,           only: ocean_grid_type, ocean_domain_type, ocean_thickness_type
 use ocean_types_mod,           only: ocean_time_type, ocean_time_steps_type, ocean_options_type
 use ocean_types_mod,           only: ocean_velocity_type, ocean_adv_vel_type, ocean_density_type
@@ -3204,7 +3205,7 @@ subroutine vert_diffuse_implicit(diff_cbt, index_salt, Time, Thickness, Dens, T_
      ! within the generic tracer module. 
      if(T_prog(n)%type .eq. 'generic') cycle
 
-     if (n==index_salt) then
+     if (n==index_salt .or. ocean_tracer_extension_parent(n)==index_salt) then
          nmix=2
      else
          nmix=1
