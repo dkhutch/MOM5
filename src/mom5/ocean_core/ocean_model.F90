@@ -1565,7 +1565,7 @@ subroutine ocean_model_init(Ocean, Ocean_state, Time_init, Time_in)
           enddo
        else
         ! compute the sw penetration
-         call sw_source(Time, Thickness, Dens, T_diag(:), swflx, swflx_vis, &
+         call sw_source(Time, Thickness, Dens, T_prog(:), T_diag(:), swflx, swflx_vis, &
                         T_prog(index_temp), sw_frac_zt, opacity)
        endif
        call mpp_clock_end(id_sw)

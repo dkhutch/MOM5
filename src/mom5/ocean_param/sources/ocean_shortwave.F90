@@ -248,11 +248,12 @@ end subroutine ocean_irradiance_init
 ! Choose either of the GFDL, CSIRO, JERLOV or External sw_source methods.
 !
 ! </DESCRIPTION>
-subroutine sw_source (Time, Thickness, Dens, T_diag, swflx, swflx_vis, Temp, sw_frac_zt, opacity)
+subroutine sw_source (Time, Thickness, Dens, T_prog, T_diag, swflx, swflx_vis, Temp, sw_frac_zt, opacity)
 
   type(ocean_time_type),          intent(in)    :: Time
   type(ocean_thickness_type),     intent(in)    :: Thickness
   type(ocean_density_type),       intent(in)    :: Dens
+  type(ocean_prog_tracer_type),   intent(inout) :: T_prog(:)
   type(ocean_diag_tracer_type),   intent(inout) :: T_diag(:)
   real, dimension(isd:,jsd:),     intent(in)    :: swflx
   real, dimension(isd:,jsd:),     intent(in)    :: swflx_vis
