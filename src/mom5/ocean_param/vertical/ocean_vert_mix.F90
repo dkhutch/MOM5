@@ -3095,7 +3095,7 @@ subroutine vert_diffuse (Time, Thickness, ntracer, Tracer, diff_cbt, diag_flag)
   taum1 = Time%taum1
   tau   = Time%tau
 
-  if (Tracer%name == 'salt') then
+  if (Tracer%name == 'salt' .or. Tracer%name == 'passive_salt') then
      nmix = 2
   else
      nmix = 1
