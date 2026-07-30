@@ -402,7 +402,7 @@ subroutine ocean_tracer_extension_sbc(Time, T_prog)
 
            ! concentration in precipitation minus evaporation is the tracer's
            ! own surface value, as set for temp in get_ocean_sbc
-           T_prog(nchild)%tpme(i,j)                = T_prog(nchild)%field(i,j,1,tau)
+           T_prog(nchild)%tpme(i,j)                = T_prog(nparent)%tpme(i,j)
 
         enddo
      enddo
